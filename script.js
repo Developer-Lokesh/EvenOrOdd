@@ -16,11 +16,6 @@ let rangeResult = document.getElementById("rangeResult");
 singleBtn.addEventListener("click", function () {
     let value = parseInt(singleNo.value);
 
-    if (!value) {
-        alert("Please enter the value");
-        return;
-    }
-
     if (isNaN(value)) {
         alert("Please enter valid value");
         return;
@@ -47,17 +42,13 @@ groupBtn.addEventListener("click", () => {
 
     if (isNaN(input1) || isNaN(input2)) {
         alert("Please enter both value");
-    }
-
-    if (!input1) {
-        alert("Please enter first range");
         return;
     }
-    if (!input2) {
-        alert("Please enter second range");
-    }
 
-    for (let i = input1; i <= input2; i++) {
+    let start = Math.min(input1, input2);
+    let end = Math.max(input1, input2);
+
+    for (let i = start; i <= end; i++) {
         if (i % 2 === 0) {
             showEven.push(`${i}`)
             // rangeResult.textContent = `${i}, `;
@@ -65,6 +56,7 @@ groupBtn.addEventListener("click", () => {
         }
     }
     rangeResult.style.display = "block";
+    rangeResult.scrollTop = 0;
     rangeResult.textContent = showEven.join(", ");
 
 })
@@ -79,17 +71,12 @@ oddBtn.addEventListener("click", () => {
 
     if (isNaN(input1) || isNaN(input2)) {
         alert("Please enter both value");
-    }
-
-    if (!input1) {
-        alert("Please enter first range");
         return;
     }
-    if (!input2) {
-        alert("Please enter second range");
-    }
+    let start = Math.min(input1, input2);
+    let end = Math.max(input1, input2);
 
-    for (let i = input1; i <= input2; i++) {
+    for (let i = start; i <= end; i++) {
         if (i % 2 != 0) {
             showOdd.push(`${i}`);
             // rangeResult.textContent = `${i}, `;
@@ -97,6 +84,7 @@ oddBtn.addEventListener("click", () => {
         }
     }
     rangeResult.style.display = "block";
+    rangeResult.scrollTop = 0;
     rangeResult.textContent = showOdd.join(", ");
 
 });
